@@ -38,6 +38,7 @@ In practice, you likely will not have gold evidence at your disposal, which is w
 \subsection{Multi-hop Reasoning with Multiple Pieces of Evidence}
 In making fact verification decisions in multi-hop settings, you will have to retrieve multiple pieces of evidence and then be able to reason with them. There are many methods for tackling this in the literature by using supporting data structures. 
 
+\vspace{\baselineskip}
 \noindent GEAR \parencite{zhou2019gear} is a graph-based approach to fact verification on natural language statements using multiple natural language evidence statements. Each piece of evidence gets a fine-tuned BERT representation of the evidence statement concatenated with the claim and is placed in a fully connected graph (including self-loops) with the other evidence nodes. The claim individually gets embedded too. It has an evidence reasoning network which causes each node to update its representation by an attention-weighted sum of all the nodes' previous representations. The attention weight is a normalised attention score between it and all the other nodes, calculated by an MLP. This process allows information to propagate between evidence nodes. In order to aggregate the evidence representations, it performs simple vector pooling (attention pooling, which uses claim encoding, mean pooling, or max pooling). All aggregation methods produced a similarly impressive 67.1\% FEVER score \parencite{thorne2018fever}.   
 
 \vspace{\baselineskip}
