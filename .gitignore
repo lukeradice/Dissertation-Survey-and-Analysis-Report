@@ -14,6 +14,7 @@
 
 # Bibliography (BibTeX and Biber) temporary files
 *.bbl
+*.bbl-SAVE-ERROR
 *.bcf
 *.blg
 *-blx.aux
