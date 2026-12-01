@@ -1,11 +1,10 @@
 \chapter{Conclusions and Project Plan}
 
-\section{Project Plan}
-
 \section{Conclusions}
+In the experiments, the most basic baseline performances of several text classification baselines for the problem of table-based fact verification was established using single table dataset TabFact \parencite{chen2019tabfact}. The strength of the dataset was established with thorough additional data analysis beyond that covered in the original paper. Then, starting initially from a simple Logistic Regression model, performance improved in approaches that fine-tuned open-source encoder and decoder language models highlighting the potential of their use in table-based facts verification pipelines. It was determined that although their performance was above chance, with only a simple table and claim linearisation, even with gold evidence setting, most of them could not exceed 60\% accuracy. This suggests that a more complex pipeline than fine-tuned sequence classification on an entire linearised table and claim could be needed. However, a LoRa \parencite{hu2021lora} PEFT Qwen3-0.6B produced over 70 in accuracy and F1 on this setting in a table then claim input configuration, showing very good promise.  
 
-\section{Plan for Semester Two}
-The plan for semester two is displayed in Figure~\ref{fig:project-gantt}.
+\section{Project Plan}
+Single-table datasets are the foundation of multi-table datasets. Now that we have investigated baseline models for fact verification on a single-table dataset, the same models will be evaluated on a multi-table fact verification dataset and their results will be compared. It will also be explored within a more feasible scenario of open-evidence, where a simple retriever to get relevant tables for each claim will be developed to get the tables for the fact verification decision. If time allows, findings from literature and these experiments will inform novel ideas to the multi-table multi-hop fact verification problem. The plan for semester two is displayed in Figure~\ref{fig:project-gantt}.
 \input{figures/sem_two_gant_chart.tex}
 
 
