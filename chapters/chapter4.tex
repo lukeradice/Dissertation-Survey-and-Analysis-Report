@@ -6,11 +6,11 @@ As is standard practice in text classification using a dataset, analysing the da
 \input{tables/tabfactTrainValTestSplitTable.tex}
 \input{tables/tabfactAnalysisSimpleComplexSplit.tex}
 
-\subsection{Entailed and Refuted Statement Distribution across Simple and Complex Channels}
+\subsection{Entailed and Refuted Statement Distribution across Simple and Com- -plex Channels}
 A more detailed breakdown of the distribution of entailed statements was performed as well as that of the r1 (simple channel) and r2 (complex channel) that TabFact organised its data into  \parencite{chen2019tabfact}, displayed in Table~\ref{tab:tabfact_ent_ref_breakdown}. Evident from the table, there is a slight imbalance in the number of entailed and refuted statements in favour of entailed in the training set. The validation and test datasets are nearly completely balanced. There are more complex channel statements overall; these are claims which require complex understanding of the table structure to verify, such as arithmetic operations on a column to get a conclusion. The distribution of complex and simple channel statements is balanced between entailed and refuted statements in the validation and test datasets, but there are 27\% more complex statements that are entailed in the training dataset is, the only potential weakness in this dataset. The data in TabFact rewrote positive statements, so it was possibly more difficult to convert some of those r2 entailed statements into refuted ones. 
 \input{tables/tabfactEntailedAndRefutedBreakdownTable.tex}
 
-\subsection{Using TabFact preprocessing to study average statement complexity}
+\subsection{Using TabFact Preprocessing to Study Average Claim Complexity}
 TabFact's preprocessing, which included entity linking and part-of-speech labelling \parencite{chen2019tabfact}, was utilised in order to perform analysis based on content words and entities in the statements. The entity defines the name of something they need to look up in the table, such as the name of a person, for example. Part-of-speech (POS) labelling  indicates the type of grammatical word is for each word in the sentence, for example NN is a singular noun. 
 
 \subsubsection{Entity Analysis}
