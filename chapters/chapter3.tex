@@ -8,15 +8,15 @@ Let the dataset, $D$, of size $N$ be defined as
 \[
 D = \{(c_i,t_i,y_i)\}_{i=1}^{N},
 \]
-where for the $i$th element, $c_i$ is a natural language claim, $t_i$ is its corresponding gold evidence table, and $y_i$ is the ground-truth verification label. The objective is to predict whether the claim, $c_i$, is entailed or refuted by the tabular evidence, $t_i$. A fact verification pipeline, $P$, takes $c_i$ and $t_i$ as input and outputs a prediction:
+where for the $i$th element, $c_i$ is a natural language claim, $t_i$ is its corresponding gold evidence table, and $y_i$ is the ground-truth verification label. The objective is to predict whether the claim, $c_i$, is entailed or refuted by the tabular evidence, $t_i$. A fact verification pipeline, $P$, takes $c_i$ and $t_i$ as input and outputs a prediction, $\hat{y}_i$:
 
 \[
-y_i, \hat{y}_i = P(c_i,t_i)
+\hat{y}_i = P(c_i,t_i)
 \]
 
 where
 \[
-\hat{y}_i \in 
+y_i, \hat{y}_i \in 
 \bigl\{\mathrm{ENTAILED},\ \mathrm{REFUTED}\bigr\}.
 \footnotemark
 \]
@@ -29,14 +29,14 @@ Let the dataset, $D$, of size $N$ be defined as
 \[
 D = \{(c_i,\mathcal{T}_i,y_i)\}_{i=1}^{N},
 \]
-where for the $i$th element, $c_i$ is a natural language claim, $\mathcal{T}_i$ is the set of gold evidence tables required to verify the claim, and $y_i$ is the ground-truth verification label. Let $\mathcal{C}$ denote the complete table corpus. The objective is, given a claim $c_i$, to retrieve the $k$ most relevant tables from $\mathcal{C}$, $\hat{\mathcal{T}}$, where $\mathcal{T}_i \subseteq \hat{\mathcal{T}}$, and then predict whether $c_i$ is entailed or refuted by the retrieved evidence tables $\hat{\mathcal{T}}$. A fact verification pipeline $P$ takes $c_i$ and $\mathcal{C}$ as input and outputs a prediction:
+where for the $i$th element, $c_i$ is a natural language claim, $\mathcal{T}_i$ is the set of gold evidence tables required to verify the claim, and $y_i$ is the ground-truth verification label. Let $\mathcal{C}$ denote the complete table corpus, which contains the tables to verify every claim. The objective is, given a claim $c_i$, to retrieve the $k$ most relevant tables from $\mathcal{C}$, $\hat{\mathcal{T}}$, where $\mathcal{T}_i \subseteq \hat{\mathcal{T}}$, and then predict whether $c_i$ is entailed or refuted by the retrieved evidence tables, $\hat{\mathcal{T}}$. A fact verification pipeline $P$ takes $c_i$ and $\mathcal{C}$ as input and outputs a prediction, $\hat{y}_i$:
 \[
 \hat{y}_i = P(c_i, \mathcal{C}).
 \]
 
 where
 \[
-\hat{y}_i \in 
+y_i, \hat{y}_i \in 
 \bigl\{\mathrm{ENTAILED},\ \mathrm{REFUTED}\bigr\}.
 \footnotemark
 \]
