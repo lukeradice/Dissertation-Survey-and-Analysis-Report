@@ -6,6 +6,7 @@
 Text classification problems are defined as problems where, given a textual input, assign a suitable label to said text \parencite{minaee2021deep}. Fact verification in most of its forms is a text classification problem where, given a claim and a piece of evidence both expressed as natural language text, it is determined if the claim is entailed or refuted, or if there is insufficient information. This was how it was done in the standard baseline FEVER \parencite{thorne2018fever}, which formalised it as a 3-label task (SUPPORTED, REFUTED, NOT ENOUGH INFO). As it is a text classification task, the methods of text classification can be applied to provide potential solutions to automated fact verification.
 
 \subsection{Implementing Fact Verification}
+\label{subsec:implementing-fact-verification}
 Neural solutions for solving text classification problems require conversion of the input into a feature vector. Logistic regression \parencite{cox1958regression} is a simple neural method where, after converting the text and claim into a vector using a technique such as TFIDF \parencite{salton1988term}, which creates sparse vectors, a hyperplane to separate the classes of entailment and refutation is calculated in a high-dimensional feature space.
 
 \vspace{\baselineskip}
