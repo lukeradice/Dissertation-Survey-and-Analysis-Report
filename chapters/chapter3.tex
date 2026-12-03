@@ -5,41 +5,43 @@
 \subsection{Gold-Evidence Single-table Fact Verification}
 
 Let the dataset, $D$, of size $N$ be defined as
-\[
+\begin{equation}
 D = \{(c_i,t_i,y_i)\}_{i=1}^{N},
-\]
+\end{equation}
 where for the $i$th element, $c_i$ is a natural language claim, $t_i$ is its corresponding gold evidence table, and $y_i$ is the ground-truth verification label. The objective is to predict whether the claim, $c_i$, is entailed or refuted by the tabular evidence, $t_i$. A fact verification pipeline, $P$, takes $c_i$ and $t_i$ as input and outputs a prediction, $\hat{y}_i$:
 
-\[
+\begin{equation}
 \hat{y}_i = P(c_i,t_i)
-\]
+\end{equation}
 
 where
-\[
+\begin{equation}
 y_i, \hat{y}_i \in 
 \bigl\{\mathrm{ENTAILED},\ \mathrm{REFUTED}\bigr\}.
 \footnotemark
-\]
+\end{equation}
 
 \footnotetext{However, depending on the dataset, $y_i$ and $\hat{y}$ may also include a third label, NOT ENOUGH INFO, which indicates that the claim cannot be verified with the provided evidence.}
 
 \subsection{Open-domain Multi-table Multi-hop Fact Verification}
 
 Let the dataset, $D$, of size $N$ be defined as
-\[
+
+\begin{equation}
 D = \{(c_i,\mathcal{T}_i,y_i)\}_{i=1}^{N},
-\]
+\end{equation}
+
 where for the $i$th element, $c_i$ is a natural language claim, $\mathcal{T}_i$ is the set of gold evidence tables required to verify the claim, and $y_i$ is the ground-truth verification label. Let $\mathcal{C}$ denote the complete table corpus, which contains the tables to verify every claim. The objective is, given a claim $c_i$, to retrieve the $k$ most relevant tables from $\mathcal{C}$, $\hat{\mathcal{T}}$, where $\mathcal{T}_i \subseteq \hat{\mathcal{T}}$, and then predict whether $c_i$ is entailed or refuted by the retrieved evidence tables, $\hat{\mathcal{T}}$. A fact verification pipeline $P$ takes $c_i$ and $\mathcal{C}$ as input and outputs a prediction, $\hat{y}_i$:
-\[
+\begin{equation}
 \hat{y}_i = P(c_i, \mathcal{C}).
-\]
+\end{equation}
 
 where
-\[
+\begin{equation}
 y_i, \hat{y}_i \in 
 \bigl\{\mathrm{ENTAILED},\ \mathrm{REFUTED}\bigr\}.
 \footnotemark
-\]
+\end{equation}
 
 \footnotetext{However, depending on the dataset, $y_i$ and $\hat{y}$ may also include a third label, NOT ENOUGH INFO, which indicates that the claim cannot be verified with the provided evidence.}
 
